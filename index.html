@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Holidays</title>
+  <meta name="description" content="Warm wishes, good rest, and joyful moments this holiday season—however you spend it." />
+  <meta property="og:title" content="Happy Holidays ✨" />
+  <meta property="og:description" content="Wishing you warmth, peace, great food, and happy moments this season." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0d1821" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <canvas id="snow-canvas" aria-hidden="true"></canvas>
+  <div class="ambient-glow glow-top" aria-hidden="true"></div>
+  <div class="ambient-glow glow-bottom" aria-hidden="true"></div>
+
+  <header class="top-bar">
+    <div class="brand">
+      <span class="spark-icon" aria-hidden="true">✦</span>
+      <span class="brand-text">Season's Greetings <span id="current-year"></span></span>
+    </div>
+    <div class="top-actions">
+      <button id="toggle-snow" class="icon-btn" type="button" aria-pressed="true" title="Toggle snowfall">
+        <span aria-hidden="true">❄</span>
+        <span class="btn-label">Snow On</span>
+      </button>
+      <button id="open-customizer" class="icon-btn accent-outline" type="button">
+        <span aria-hidden="true">✉</span>
+        <span class="btn-label">Personalize</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero-card" aria-labelledby="greeting-heading">
+      <p id="recipient-badge" class="recipient-badge hidden"></p>
+
+      <div class="ornament-divider" aria-hidden="true">
+        <span></span>
+        <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor">
+          <path d="M12 1.5l2.1 8.4 8.4 2.1-8.4 2.1-2.1 8.4-2.1-8.4-8.4-2.1 8.4-2.1z"/>
+        </svg>
+        <span></span>
+      </div>
+
+      <h1 id="greeting-heading" class="hero-title">
+        Happy <em>Holidays</em>
+      </h1>
+
+      <p id="greeting-message" class="hero-message">
+        Wishing you warmth, genuine rest, good food, and peaceful moments with the people you care about—however you choose to spend this season.
+      </p>
+
+      <p id="sender-signature" class="sender-signature hidden"></p>
+
+      <div class="cta-row">
+        <button id="send-spark-btn" class="primary-btn" type="button">
+          <span aria-hidden="true">✨</span>
+          Send Warm Vibes
+        </button>
+        <button id="next-wish-btn" class="secondary-btn" type="button">
+          New Message
+        </button>
+      </div>
+
+      <p id="spark-status" class="spark-status" aria-live="polite"></p>
+    </section>
+
+    <section class="grid-section" aria-label="Holiday highlights">
+      <article class="glass-card countdown-card">
+        <div class="card-eyebrow">Looking Ahead</div>
+        <h2 class="card-title">Countdown to <span id="next-year-label"></span></h2>
+        <div class="countdown-grid" role="timer" aria-live="off">
+          <div class="time-box">
+            <span id="cd-days" class="time-value">00</span>
+            <span class="time-label">Days</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-hours" class="time-value">00</span>
+            <span class="time-label">Hours</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-mins" class="time-value">00</span>
+            <span class="time-label">Mins</span>
+          </div>
+          <div class="time-box">
+            <span id="cd-secs" class="time-value">00</span>
+            <span class="time-label">Secs</span>
+          </div>
+        </div>
+      </article>
+
+      <article class="glass-card vibes-card">
+        <div class="card-eyebrow">Holiday Mood</div>
+        <h2 class="card-title">Simple Joys This Season</h2>
+        <ul class="joys-list">
+          <li><span>☕</span> Slow mornings &amp; warm drinks</li>
+          <li><span>🍲</span> Good food shared with favorite people</li>
+          <li><span>🎧</span> Unhurried rest &amp; quiet evenings</li>
+          <li><span>🌟</span> Fresh energy for the year ahead</li>
+        </ul>
+      </article>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p>Made to share good energy with everyone this holiday season.</p>
+  </footer>
+
+  <!-- Personalize & Share Modal -->
+  <div id="customizer-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-panel">
+      <div class="modal-header">
+        <h2 id="modal-title">Personalize Your Card</h2>
+        <button id="close-customizer" class="close-btn" type="button" aria-label="Close modal">✕</button>
+      </div>
+      <p class="modal-subtext">Create a shareable Happy Holidays link for a friend, family member, or teammate.</p>
+
+      <form id="customizer-form" class="customizer-form">
+        <label class="field">
+          <span>To (optional)</span>
+          <input id="input-to" type="text" maxlength="40" placeholder="e.g., Alex, Team, Fam" />
+        </label>
+
+        <label class="field">
+          <span>From (optional)</span>
+          <input id="input-from" type="text" maxlength="40" placeholder="e.g., Your Name" />
+        </label>
+
+        <label class="field">
+          <span>Custom Message (optional)</span>
+          <textarea id="input-msg" rows="3" maxlength="220" placeholder="Leave blank to use the default message"></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="submit" class="primary-btn">Apply &amp; Copy Link</button>
+          <button type="button" id="reset-customizer" class="secondary-btn">Reset</button>
+        </div>
+        <p id="copy-feedback" class="copy-feedback" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
